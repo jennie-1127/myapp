@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-WJuLaEnu6tc6oxovZyKbVypEQ7Z6eL7KH2ED1IsF1Wk=' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'self' data: blob:; font-src data: blob:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<title>帳密管理</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#17283f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="帳密管理">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<style>
+:root{--bg:#f1f4f8;--white:#fff;--ink:#172439;--muted:#697990;--line:#dce4ee;--nav:#17283f;--blue:#245d9c;--blue2:#1d4c80;--soft:#e9f1fb;--red:#b83d44;--green:#167553;--shadow:0 12px 35px #17243912}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color:var(--ink);font-size:14px}button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);padding:9px 14px;font-weight:650}button:hover{background:#f3f6fb}button:disabled{opacity:.5;cursor:not-allowed}.primary{background:var(--blue);color:white;border-color:var(--blue)}.primary:hover{background:var(--blue2)}.danger{color:var(--red)}.subtle{color:var(--muted)}.small{font-size:12px}.icon{padding:7px 10px;white-space:nowrap}.hidden,[hidden]{display:none!important}input,select,textarea{border:1px solid #ccd7e4;border-radius:8px;padding:11px 12px;outline:none;background:#fff;color:var(--ink);min-width:0;width:100%}input:focus,select:focus,textarea:focus{border-color:#5989bb;box-shadow:0 0 0 3px #245d9c14}textarea{resize:vertical;min-height:80px}input[type=checkbox]{width:auto;accent-color:var(--blue)}.field{display:grid;gap:6px}.field label{font-size:13px;font-weight:650}.row{display:flex;gap:9px;align-items:center}.row>*{min-width:0}.grow{flex:1}.stack{display:grid;gap:16px}.msg{color:var(--red);font-size:13px;line-height:1.6;min-height:20px;overflow-wrap:anywhere}.note{color:var(--muted);line-height:1.65;font-size:13px}.brand{display:flex;gap:12px;align-items:center;font-size:19px;font-weight:750;letter-spacing:.02em}.mark{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;color:white;background:var(--blue);font-size:19px}.lockpage{min-height:100vh;display:grid;place-items:center;padding:25px}.lockwrap{width:min(450px,100%)}.lockcard{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:18px;padding:29px}.lockcard h1{font-size:23px;margin:0 0 7px}.lockcard p{margin:0 0 20px}.lockfoot{text-align:center;margin:20px 0 0}.linkbtn{border:0;background:transparent;color:var(--blue);padding:7px}.linkbtn:hover{background:var(--soft)}.security-note{background:#eef6f2;border:1px solid #cce3d6;color:#28624a;border-radius:10px;padding:12px;line-height:1.6;font-size:12px}
+.app{min-height:100vh;display:grid;grid-template-columns:245px minmax(0,1fr)}aside{background:var(--nav);color:#eef5ff;padding:23px 15px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:26px}aside .brand{padding:0 7px;font-size:17px}aside .mark{background:#376ba8}nav{display:grid;gap:5px}nav button{border:none;background:transparent;color:#bfcfe0;text-align:left;display:flex;align-items:center;justify-content:space-between;padding:11px 13px;border-radius:9px;font-weight:550}nav button:hover,nav button.active{background:#2d486b;color:#fff}nav button.active{font-weight:700}nav .catlabel{font-size:11px;color:#92abc6;padding:8px 13px 0;letter-spacing:.08em;line-height:1.3}nav .cnt{font-size:11px;color:#b6c6d9}aside footer{margin-top:auto;border-top:1px solid #ffffff22;padding:15px 7px 0;color:#9fb4cf;font-size:12px;line-height:1.6}main{padding:30px 35px;min-width:0}.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:24px}.heading h1{margin:0;font-size:27px;letter-spacing:.025em}.heading p{margin:7px 0 0;color:var(--muted);font-size:13px}.topactions{display:flex;gap:9px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:22px}.stat{background:white;border:1px solid var(--line);border-radius:12px;padding:16px 20px;box-shadow:0 2px 8px #17243905}.stat label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.stat strong{font-size:25px;font-weight:700;letter-spacing:.02em}.panel{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 8px #17243905;overflow:hidden}.toolbar{padding:16px 18px;display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line)}.search{flex:1;max-width:420px}.toolbar select{width:auto;max-width:180px}.tablewrap{overflow:auto}table{border-collapse:collapse;text-align:left;width:100%;min-width:780px}th{background:#f8fafc;color:var(--muted);font-size:12px;font-weight:650;padding:13px 15px;white-space:nowrap;border-bottom:1px solid var(--line)}td{padding:14px 15px;border-bottom:1px solid #eaf0f6;font-size:13px;vertical-align:middle;overflow-wrap:anywhere}tbody tr:hover{background:#f8fbff}tbody tr:last-child td{border-bottom:0}.service{font-weight:750;font-size:14px}.meta{color:var(--muted);font-size:12px;margin-top:3px}.tag{display:inline-block;color:#36557a;background:#eef3fa;padding:4px 8px;border-radius:5px;font-size:11px;font-weight:650;max-width:150px;overflow-wrap:anywhere}.actions{display:flex;gap:5px;white-space:nowrap}.star{font-size:19px;color:#9fb0c4;border:0;padding:2px 4px;background:transparent;line-height:1}.star.on{color:#ce8b22}.pw{font-family:monospace;letter-spacing:2px}.empty{text-align:center;padding:60px 20px 65px;color:var(--muted)}.empty .big{font-size:36px;color:#9bb3cd;display:block;margin-bottom:10px}.empty h2{font-size:17px;color:var(--ink);margin:10px 0}.empty p{margin:0 0 18px}.footline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 18px;background:#fafbfd;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.statusdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3b9a77;margin-right:6px}.muted{color:var(--muted)}dialog{border:1px solid #d5dfeb;border-radius:16px;padding:0;width:min(720px,calc(100vw - 30px));max-height:91vh;box-shadow:0 25px 80px #0d1b3440;background:white;color:var(--ink)}dialog::backdrop{background:#10233b85;backdrop-filter:blur(2px)}.dlghead,.dlgfoot{padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}.dlghead h2{margin:0;font-size:20px}.dlgbody{padding:20px 22px}.dlgfoot{border-bottom:0;border-top:1px solid var(--line)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.span2{grid-column:1/-1}.required{color:var(--red)}.toast{position:fixed;inset:14px 0 auto 0;margin:0 auto;width:fit-content;pointer-events:none;border:0;z-index:1000;max-width:min(480px,90vw);padding:13px 18px;color:white;background:#1d344f;border-radius:10px;box-shadow:var(--shadow);font-size:13px}.detailpw{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all;font-family:monospace;padding:10px;border:1px solid var(--line);background:#f8fafc;border-radius:8px;min-height:38px;flex:1;user-select:all}.detailval{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;font-size:14px;min-height:20px}.detailval.placeholder{color:var(--muted)}.details label{color:var(--muted);font-size:12px;font-weight:650}.view-actions{display:flex;gap:8px;flex-wrap:wrap}.notice{background:#fff8e8;border:1px solid #efdfb5;color:#805a13;padding:12px;border-radius:8px;font-size:12px;line-height:1.65}.banner{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px;font-size:13px}.banner button{padding:7px 12px}.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}.photos:empty{display:none}.photo{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#f8fafc;position:relative}.photo .open{display:grid;place-items:center;width:100%;height:105px;border:0;border-radius:0;padding:0;background:#eef2f7;color:var(--muted);font-size:12px;font-weight:400}.photo img{width:100%;height:105px;object-fit:contain;display:block}.photo .cap{font-size:11px;color:var(--muted);padding:6px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.photo .del{position:absolute;top:5px;right:5px;padding:3px 8px;font-size:12px;color:var(--red)}.drop{border:1px dashed #b5c5d8;border-radius:10px;padding:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.drop.over{background:var(--soft);border-color:var(--blue)}#photoDialog{width:min(1000px,calc(100vw - 30px))}#photoBox{overflow:auto;max-height:calc(91vh - 170px);text-align:center;background:#eef2f7;border-radius:10px}#photoPdf{width:100%;height:calc(91vh - 185px);border:0;display:block;background:#fff}.pdfmark{display:grid;gap:3px;place-items:center;font-size:12px;font-weight:700;color:var(--red)}.pdfmark span{font-size:32px;line-height:1}#photoImg{max-width:100%;max-height:calc(91vh - 180px);vertical-align:middle;cursor:zoom-in}#photoImg.full{max-width:none;max-height:none;cursor:zoom-out}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media(max-width:1050px){.app{grid-template-columns:200px minmax(0,1fr)}main{padding:25px 18px}.topbar{flex-wrap:wrap}.stats{gap:10px}.topactions button{padding:8px 10px}}@media(max-width:700px){.app{display:block}aside{height:auto;position:relative;padding:15px}aside nav{display:flex;flex-wrap:wrap;gap:5px}aside footer,nav .catlabel{display:none}nav button{padding:8px 10px}nav .cnt{margin-left:8px}main{padding:18px 12px}.heading h1{font-size:22px}.stats{gap:7px}.stat{padding:13px}.stat strong{font-size:20px}.toolbar{flex-wrap:wrap;padding:12px}.search{max-width:none;flex:1 1 100%}.toolbar select{flex:1;max-width:none}.formgrid{grid-template-columns:1fr}.span2{grid-column:1}.dlgbody{padding:16px}.dlghead,.dlgfoot{padding:12px 16px}.lockcard{padding:22px}.view-actions{justify-content:flex-end}}
+#photoPdf{height:calc(91vh - 185px);overflow:auto;background:#dfe5ed;-webkit-overflow-scrolling:touch}.pdfpage{width:100%;margin:0 auto 10px;background:#fff;box-shadow:0 1px 4px #0002}.big .pdfpage{width:250%}.pdfpage canvas{width:100%;height:100%;display:block}
+.moreitems{display:contents}#moreBtn,.phone{display:none}#cover{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;background:#17283f;color:#fff;font-size:20px;font-weight:700}#cover:popover-open{display:grid;place-items:center}
+.steps{margin:0;padding-left:22px;line-height:1.9}.toast{top:calc(14px + env(safe-area-inset-top))}
+.lockpage{padding:calc(25px + env(safe-area-inset-top)) 20px calc(25px + env(safe-area-inset-bottom))}
+@media(max-width:700px){input,select,textarea{font-size:16px}button{min-height:42px;touch-action:manipulation}.phone{display:block}button.phone{display:inline-block}
+aside{padding:calc(12px + env(safe-area-inset-top)) 12px 10px;gap:10px;position:sticky;top:0;z-index:5}aside .brand{font-size:16px}aside .mark{width:30px;height:30px;font-size:15px;border-radius:9px}
+aside nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px}aside nav::-webkit-scrollbar{display:none}nav button{flex:none;min-height:38px;white-space:nowrap}
+main{padding:14px 12px calc(24px + env(safe-area-inset-bottom))}.heading p,.stats{display:none}.topbar{margin-bottom:12px;flex-wrap:nowrap}.heading{min-width:0}.heading h1{font-size:20px;overflow-wrap:anywhere}
+.topactions{position:relative;flex-wrap:nowrap;flex:none}.topactions button{padding:8px 12px;white-space:nowrap}#moreBtn{display:inline-block}.moreitems{display:none}.moreitems.open{display:grid;gap:6px;position:absolute;right:0;top:50px;z-index:6;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 40px #17243940;padding:8px;min-width:170px}.moreitems button{text-align:left;border:0}
+table,tbody{display:block;min-width:0}thead{display:none}tbody tr{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:3px 8px;padding:13px 14px;border-bottom:1px solid #eaf0f6}tbody td{display:block;padding:0;border:0}td:nth-child(1){grid-row:1;grid-column:1}td:nth-child(1) .star{min-height:32px}td:nth-child(2){grid-row:1;grid-column:2}td:nth-child(3){grid-row:3;grid-column:2/-1;color:var(--muted);font-size:12px}td:nth-child(4){grid-row:1;grid-column:3}td:nth-child(5){grid-row:2;grid-column:2/-1;font-size:14px}td:nth-child(6),td:nth-child(7),td.nil{display:none!important}td:nth-child(8){grid-row:4;grid-column:1/-1;margin-top:8px}.service{font-size:16px}.actions{display:flex;gap:7px}.actions button{flex:1;padding:8px 6px}
+dialog{width:calc(100vw - 16px);max-width:none;max-height:calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}.dlghead{position:sticky;top:0;background:#fff;z-index:2}.dlgfoot{position:sticky;bottom:0;background:#fff;z-index:2}#photoDialog{width:calc(100vw - 16px)}#photoDialog .dlgbody{padding:8px}#photoBox{max-height:calc(100dvh - 210px)}#photoPdf{height:calc(100dvh - 220px)}#photoImg{max-height:calc(100dvh - 215px)}.photos{grid-template-columns:1fr 1fr}#photoHint{font-size:11px}}
+</style>
+</head>
+<body>
+<section id="lockPage" class="lockpage">
+<div class="lockwrap">
+  <div class="brand" style="margin:0 0 17px 5px"><span class="mark">🔐</span> 帳密管理</div>
+  <div class="lockcard" id="installCard" hidden>
+    <h1>先加入主畫面</h1>
+    <p class="note">iPhone 會把「Safari 分頁」和「主畫面 App」的資料分開存放。請先安裝，再從主畫面的圖示開啟使用。</p>
+    <ol class="steps"><li>用 <b>Safari</b> 開啟本頁</li><li>點「分享」圖示 <span aria-hidden="true">（方框加向上箭頭）</span>；若沒看到，先點「⋯」</li><li>選「加入主畫面」</li><li>若有「以網頁 App 打開」，請保持開啟，再點「加入」</li><li>關閉 Safari，改從主畫面的「帳密管理」開啟</li></ol>
+  </div>
+  <div class="lockcard" id="mainCard">
+    <h1 id="lockTitle">建立帳密庫</h1>
+    <p id="lockDesc" class="note">設定主密碼後，即可在這台裝置登記及管理帳號密碼。</p>
+    <div id="firstRestore" class="stack" style="margin-bottom:18px" hidden><button class="primary" type="button" id="firstRestoreBtn">從電腦版備份還原</button><div class="note">已在電腦登記過帳密，請選這個。沒有備份才在下方建立新的帳密庫。</div></div>
+    <form id="lockForm" class="stack" autocomplete="off">
+      <div class="field"><label for="master">主密碼 <span class="required">*</span></label><div class="row"><input class="grow" id="master" type="password" autocomplete="new-password" required placeholder="至少 12 字元"><button class="icon" type="button" id="showMaster">顯示</button></div></div>
+      <div class="field" id="confirmMasterField"><label for="confirmMaster">確認主密碼 <span class="required">*</span></label><input id="confirmMaster" type="password" autocomplete="new-password" placeholder="再次輸入主密碼"></div>
+      <button class="primary" id="unlockBtn" type="submit">建立帳密庫</button>
+      <div id="lockErr" class="msg" role="alert"></div>
+    </form>
+    <div id="corruptBox" class="stack" hidden>
+      <div class="notice">這台裝置上的帳密庫資料已損毀，無法讀取。請從加密備份還原；還原前可先保存一份損毀資料，以備日後檢查。</div>
+      <button class="primary" type="button" id="corruptRestore">從加密備份還原</button>
+      <button type="button" id="corruptSave">保存損毀資料</button>
+      <button class="danger" type="button" id="corruptReset">沒有備份，捨棄並重新建立</button>
+      <div style="height:1px"></div>
+    </div>
+    <div class="security-note">資料加密後只存在這台裝置，不會上傳雲端。主密碼無法找回，請妥善保管。刪除主畫面的 App 可能會一併刪除資料，請保留加密備份。</div>
+    <div class="lockfoot"><button class="linkbtn" id="restoreLocked">從加密備份還原</button><div class="small muted">版本 20261230_13點20分版</div></div>
+  </div>
+</div>
+</section>
+<section id="app" class="app hidden">
+<aside>
+  <div class="brand"><span class="mark">🔐</span> 帳密管理</div>
+  <nav id="nav"></nav>
+  <footer><span class="statusdot"></span> 本機加密儲存<br>閒置 5 分鐘自動鎖定<br><span id="backupText">建議每次異動後備份</span><br>版本 20261230_13點20分版</footer>
+</aside>
+<main>
+  <div class="topbar"><div class="heading"><h1 id="pageTitle">全部帳密</h1><p>統一登記、分類管理及安全保存登入資訊</p></div>
+  <div class="topactions">
+    <button type="button" id="moreBtn" aria-expanded="false">⋯ 更多</button>
+    <div class="moreitems" id="moreItems"><button id="restoreBtn">還原備份</button><button id="backupBtn">匯出備份</button><button id="importBtn">匯入 CSV</button><button id="settingsBtn">變更主密碼</button></div><button id="lockBtn">🔒 鎖定</button><button class="primary" id="newBtn">＋ 新增</button>
+  </div></div>
+  <div class="notice banner" id="backupBanner" hidden><span id="backupMsg"></span><button type="button" id="backupNow">立即備份</button></div>
+  <div class="stats">
+    <div class="stat"><label>帳密總筆數</label><strong id="totalCount">0</strong></div>
+    <div class="stat"><label>已分類</label><strong id="categoryCount">0</strong></div>
+    <div class="stat"><label>常用收藏</label><strong id="favCount">0</strong></div>
+  </div>
+  <div class="panel">
+    <div class="toolbar">
+      <input type="search" class="search" id="search" placeholder="搜尋名稱、公司、帳號、網址或備註…" aria-label="搜尋帳密">
+      <select id="companyFilter" aria-label="公司篩選"><option value="">全部公司／個人</option></select>
+      <select id="sort" aria-label="排序"><option value="updated">最近更新</option><option value="title">名稱排序</option><option value="created">最近新增</option></select>
+    </div>
+    <div class="tablewrap" id="tableWrap" hidden>
+      <table><thead><tr><th style="width:45px">收藏</th><th>系統／網站名稱</th><th>公司／個人</th><th>分類</th><th>帳號</th><th>密碼</th><th>最後更新</th><th>操作</th></tr></thead><tbody id="tbody"></tbody></table>
+    </div>
+    <div class="empty" id="empty"><span class="big">▤</span><h2 id="emptyTitle">尚未登記帳密</h2><p id="emptyDesc">新增第一筆帳密，即可開始管理。</p><button class="primary" id="emptyNew">＋ 新增帳密</button></div>
+    <div class="footline"><span id="countText">共 0 筆</span><span><span class="statusdot"></span><span id="savedText">已加密儲存</span></span></div>
+  </div>
+  <p class="phone small muted" style="text-align:center;margin:16px 0 0;line-height:1.7"><span id="phoneBackup"></span><br>閒置 5 分鐘自動鎖定 · 版本 20261230_13點20分版</p>
+</main>
+</section>
+<dialog id="editDialog">
+<form id="editForm" autocomplete="off">
+<div class="dlghead"><h2 id="editTitle">新增帳密</h2><button type="button" data-close="editDialog" aria-label="關閉">✕</button></div>
+<div class="dlgbody formgrid">
+  <div class="field span2"><label for="title">系統／網站名稱 <span class="required">*</span></label><input id="title" maxlength="200" required placeholder="例如：銀行網銀、會計 ERP、身分證、護照"></div>
+  <div class="field"><label for="company">公司／個人</label><input id="company" list="companies" maxlength="100" placeholder="例如：○○公司、個人"></div>
+  <div class="field"><label for="category">分類</label><input id="category" list="categories" maxlength="100" placeholder="例如：銀行／財務、電商、Email"></div>
+  <datalist id="companies"></datalist><datalist id="categories"></datalist>
+  <div class="field span2"><label for="url">網站網址</label><input id="url" maxlength="2000" placeholder="https://…"></div>
+  <div class="field span2"><label for="account">登入帳號</label><input id="account" maxlength="500" placeholder="帳號或電子郵件"></div>
+  <div class="field span2"><label for="password">登入密碼</label><div class="row"><input class="grow" id="password" type="password" maxlength="4000" autocomplete="new-password" placeholder="輸入密碼"><button type="button" id="toggleEditPw">顯示</button><button type="button" id="generateBtn">產生密碼</button></div></div>
+  <div class="field span2"><label for="memo">備註</label><textarea id="memo" maxlength="10000" placeholder="登入方式、聯絡資訊、注意事項等"></textarea></div>
+  <div class="field span2"><label for="photoFile">證件照／PDF</label><div class="photos" id="editPhotos"></div>
+    <div class="drop" id="photoDrop"><button type="button" id="photoAdd">＋ 加入檔案</button><span class="note">可直接拍照，或從照片、檔案選取，一次可選多個。JPG、PNG、WebP、PDF，每個 10 MB 以內。</span></div>
+    <input id="photoFile" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" multiple hidden></div>
+  <label class="row span2"><input type="checkbox" id="favorite"> 標為常用收藏</label>
+  <div class="msg span2" id="editErr" role="alert"></div>
+</div>
+<div class="dlgfoot"><button class="danger" type="button" id="deleteBtn" hidden>刪除</button><span class="grow"></span><button type="button" data-close="editDialog">取消</button><button type="submit" class="primary" id="saveBtn">儲存</button></div>
+</form>
+</dialog>
+<dialog id="viewDialog">
+<div class="dlghead"><h2 id="viewTitle">帳密明細</h2><button type="button" data-close="viewDialog" aria-label="關閉">✕</button></div>
+<div class="dlgbody formgrid details">
+  <div class="field"><label>公司／個人</label><div class="detailval" id="vCompany"></div></div>
+  <div class="field"><label>分類</label><div class="detailval" id="vCategory"></div></div>
+  <div class="field span2 vlogin"><label>網站網址</label><div class="row"><div class="detailval grow" id="vUrl"></div><button id="openUrlBtn">開啟</button><button id="copyUrlBtn">複製</button></div></div>
+  <div class="field span2 vlogin"><label>登入帳號</label><div class="row"><div class="detailval grow" id="vAccount"></div><button id="copyAccountBtn">複製</button></div></div>
+  <div class="field span2 vlogin"><label>登入密碼</label><div class="row"><div class="detailpw" id="vPassword">••••••••</div><button id="revealBtn">顯示</button><button id="copyPwBtn">複製</button></div></div>
+  <div class="field span2"><label>備註</label><div class="detailval" id="vMemo"></div></div>
+  <div class="field span2" id="vPhotoField" hidden><label>證件照／PDF</label><div class="photos" id="viewPhotos"></div></div>
+  <div class="field"><label>建立時間</label><div class="detailval" id="vCreated"></div></div>
+  <div class="field"><label>最後更新</label><div class="detailval" id="vUpdated"></div></div>
+  <div class="notice span2">複製密碼 30 秒後，回到本 App 點一下畫面，就會清除剪貼簿。開啟網址前請確認網域正確。</div>
+</div>
+<div class="dlgfoot"><button class="danger" id="deleteViewBtn">刪除</button><span class="grow"></span><button data-close="viewDialog">關閉</button><button class="primary" id="editViewBtn">編輯</button></div>
+</dialog>
+<dialog id="restoreDialog">
+<form id="restoreForm" autocomplete="off">
+<div class="dlghead"><h2>還原加密備份</h2><button type="button" data-close="restoreDialog">✕</button></div>
+<div class="dlgbody stack">
+  <div class="notice">還原會完全取代這台裝置上的帳密與證件照。在電腦匯出備份後，可存到「檔案」App 再從這裡選取。</div>
+  <div class="field"><label for="restoreFile">選擇加密備份檔（檔名為「帳密庫_加密備份_…」）</label><input id="restoreFile" type="file" accept=".json,application/json" required></div>
+  <div class="field"><label for="restorePass">備份檔的主密碼</label><input id="restorePass" type="password" autocomplete="new-password" required></div>
+  <div class="msg" id="restoreErr" role="alert"></div>
+</div>
+<div class="dlgfoot"><span class="grow"></span><button type="button" data-close="restoreDialog">取消</button><button class="primary" type="submit" id="restoreSubmit">驗證並還原</button></div>
+</form>
+</dialog>
+<dialog id="settingsDialog" style="max-width:480px">
+<form id="settingsForm" autocomplete="off">
+<div class="dlghead"><h2>變更主密碼</h2><button type="button" data-close="settingsDialog">✕</button></div>
+<div class="dlgbody stack">
+  <div class="field"><label for="oldPass">原主密碼</label><input id="oldPass" type="password" required autocomplete="current-password"></div>
+  <div class="field"><label for="newPass">新主密碼（至少 12 字元）</label><input id="newPass" type="password" required autocomplete="new-password"></div>
+  <div class="field"><label for="newPass2">確認新主密碼</label><input id="newPass2" type="password" required autocomplete="new-password"></div>
+  <div class="note">變更後請重新匯出備份；舊備份仍需使用原本的主密碼。</div><div class="msg" id="settingsErr" role="alert"></div>
+</div>
+<div class="dlgfoot"><span class="grow"></span><button type="button" data-close="settingsDialog">取消</button><button type="submit" class="primary" id="changeSubmit">更新主密碼</button></div>
+</form>
+</dialog>
+<dialog id="photoDialog">
+<div class="dlghead"><h2 id="photoTitle" style="overflow-wrap:anywhere;font-size:16px"></h2><button type="button" data-close="photoDialog" aria-label="關閉">✕</button></div>
+<div class="dlgbody"><div id="photoBox"><img id="photoImg" alt=""></div></div>
+<div class="dlgfoot"><span class="note" id="photoHint"></span><span class="grow"></span><button type="button" id="photoSave">儲存／分享</button><button type="button" data-close="photoDialog">關閉</button></div>
+</dialog>
+<dialog id="importDialog">
+<form id="importForm" autocomplete="off">
+<div class="dlghead"><h2>匯入 CSV</h2><button type="button" data-close="importDialog" aria-label="關閉">✕</button></div>
+<div class="dlgbody stack">
+  <div class="note">匯入的資料會新增到現有帳密庫，不會覆蓋原有資料；內容完全相同的資料會略過。可使用範本，也可直接使用 Chrome 或 Edge 匯出的密碼 CSV。</div>
+  <div><button type="button" id="templateBtn">下載 CSV 範本</button></div>
+  <div class="field"><label for="importFile">選擇 CSV 檔</label><input id="importFile" type="file" accept=".csv,text/csv" required></div>
+  <div class="notice">以 Excel 填寫時，請先把帳號與密碼欄設為「文字」格式，否則開頭的 0 會消失。CSV 內的密碼沒有加密，匯入後請刪除該檔案並清空資源回收筒。</div>
+  <div class="msg" id="importErr" role="alert" style="white-space:pre-line"></div>
+</div>
+<div class="dlgfoot"><span class="grow"></span><button type="button" data-close="importDialog">取消</button><button class="primary" type="submit">檢查並匯入</button></div>
+</form>
+</dialog>
+<dialog id="shareDialog" style="max-width:440px">
+<div class="dlghead"><h2>檔案已準備好</h2><button type="button" data-close="shareDialog" aria-label="關閉">✕</button></div>
+<div class="dlgbody stack"><div class="note" id="shareName" style="overflow-wrap:anywhere"></div><button class="primary" type="button" id="shareGo">儲存或分享</button><div class="note">點選後選「儲存到檔案」，即可存到 iPhone 或 iCloud 雲碟。</div></div>
+</dialog>
+<div id="cover" popover="manual" aria-hidden="true">🔐 帳密管理</div>
+<div class="toast" id="toast" role="status" popover="manual" hidden></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), STORAGE='offline-credential-vault-v1', ITER=600000, FORMAT='offline-credential-vault', TIMEOUT=5*60*1000, WARN=60*1000, CLIP_MS=30*1000, META='offline-credential-vault-meta-v1', MAX=20000;
+const FIELDS=['title','company','category','url','account','password','memo'];
+let envelope=null,key=null,records=[],active='all',editingId=null,viewingId=null,revealed=false,busy=false,storageOK=true,lastActivity=Date.now(),toastTimer,pendingStorageChange=false,storedRaw=null,corrupt=false,draft=null,cleanForm='',clipTimer=null,clipDue=false,idleWarned=false;
+const defaults=['銀行／財務','會計／ERP','電商平台','Email／通訊','公司系統','政府／稅務','證件','個人','其他'];
+const PDF='application/pdf', PHOTO_MAX=10*1024*1024, PHOTO_TOTAL=150*1024*1024, PHOTO_COUNT=20, DB_NAME='offline-credential-vault-files';
+let fileRaw=null,fileKey=null,editPhotos=[],editUrls={list:[],dead:false},viewUrls={list:[],dead:false},shownPhoto=null,dbp=null;
+const encoder=new TextEncoder(), decoder=new TextDecoder();
+const random=n=>crypto.getRandomValues(new Uint8Array(n));
+function b64(b){let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s)}
+function unb64(s){if(typeof s!=='string')throw Error('備份格式錯誤');let a=atob(s);return Uint8Array.from(a,c=>c.charCodeAt(0))}
+async function derive(pass,salt,it=ITER){const material=await crypto.subtle.importKey('raw',encoder.encode(pass),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:it,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+const mb=n=>(n/1048576).toFixed(n<1048576?2:1)+' MB';
+const photoIds=list=>list.flatMap(r=>r.photos.map(p=>p.id));
+const importFileKey=raw=>{const b=unb64(raw);if(b.length!==32)throw Error('附件金鑰格式錯誤');return crypto.subtle.importKey('raw',b,'AES-GCM',false,['encrypt','decrypt'])};
+function db(){if(!dbp){dbp=new Promise((ok,no)=>{const q=indexedDB.open(DB_NAME,1);q.onupgradeneeded=()=>q.result.createObjectStore('files');q.onsuccess=()=>{q.result.onversionchange=()=>{q.result.close();dbp=null};q.result.onclose=()=>{dbp=null};ok(q.result)};q.onerror=()=>no(q.error)});dbp.catch(()=>{dbp=null})}return dbp}
+async function tx(mode,fn){const d=await db();return new Promise((ok,no)=>{const t=d.transaction('files',mode);const q=fn(t.objectStore('files'));t.oncomplete=()=>ok(q?.result);t.onabort=t.onerror=()=>no(t.error||Error('附件儲存失敗'))})}
+async function putFiles(entries){try{await tx('readwrite',st=>{for(const [id,e] of entries)st.put({iv:e.iv,data:e.data,at:Date.now()},id)})}catch{throw Error('附件無法儲存：可能是磁碟空間不足，或瀏覽器拒絕本機儲存。原資料未更新。')}}
+const getFile=id=>tx('readonly',st=>st.get(id));
+const delFiles=ids=>tx('readwrite',st=>{for(const id of ids)st.delete(id)});
+async function cleanFiles(keep,minAge){const set=new Set(keep);await tx('readwrite',st=>{const q=st.openCursor();q.onsuccess=()=>{const c=q.result;if(!c)return;if(!set.has(c.key)&&Date.now()-c.value.at>=minAge)c.delete();c.continue()}})}
+async function sealPhoto(id,buf,k){const iv=random(12);return{iv,data:await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:encoder.encode(id)},k,buf)}}
+const openSealed=(id,e,k)=>crypto.subtle.decrypt({name:'AES-GCM',iv:e.iv,additionalData:encoder.encode(id)},k,e.data);
+async function loadPhoto(p){if(p.blob)return p.blob;const k=fileKey;const e=await getFile(p.id);if(!e)throw Error('找不到附件，請從備份還原');try{return new Blob([await openSealed(p.id,e,k)],{type:p.type})}catch{throw Error('附件已損毀，請從備份還原')}}
+function validPhotos(v){if(v===undefined)return[];if(!Array.isArray(v))throw Error('附件資料格式錯誤');return v.map(p=>{if(!p||typeof p.id!=='string'||typeof p.name!=='string'||typeof p.created!=='string'||!['image/jpeg','image/png','image/webp',PDF].includes(p.type)||!Number.isInteger(p.size)||p.size<0)throw Error('附件資料格式錯誤');return{id:p.id,name:p.name,type:p.type,size:p.size,created:p.created}})}
+const envelopeOnly=v=>{const {format,version,kdf,cipher,iterations,salt,iv,data}=v;return{format,version,kdf,cipher,iterations,salt,iv,data}};
+function validateEnvelope(v){if(!v||v.format!==FORMAT||v.version!==1||v.kdf!=='PBKDF2-SHA256'||v.cipher!=='AES-256-GCM'||!Number.isInteger(v.iterations)||v.iterations<ITER||v.iterations>2000000)throw Error('此檔案不是支援的帳密庫備份');if(unb64(v.salt).length!==16||unb64(v.iv).length!==12||unb64(v.data).length<16)throw Error('備份內容不完整');return v}
+function validRecords(v){if(!v||![1,2].includes(v.schema)||!Array.isArray(v.records)||v.records.length>MAX)throw Error('帳密庫資料格式不支援');const ids=new Set();return v.records.map(r=>{if(!r||typeof r.id!=='string'||ids.has(r.id))throw Error('帳密資料不完整');ids.add(r.id);let x={id:r.id,favorite:r.favorite===true,photos:v.schema===2?validPhotos(r.photos):[]};for(const f of ['title','company','category','url','account','password','memo','created','updated']){if(typeof r[f]!=='string')throw Error('帳密欄位格式錯誤');x[f]=r[f]}if(!x.title.trim())throw Error('缺少帳密名稱');return x})}
+async function decrypt(v,pass){validateEnvelope(v);const k=await derive(pass,unb64(v.salt),v.iterations);let plain;try{plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(v.iv)},k,unb64(v.data))}catch{throw Error('主密碼不正確，或加密檔案已損毀')}const o=JSON.parse(decoder.decode(plain)),data=validRecords(o),fk=o.schema===2?o.fileKey:null;return{k,data,fk,fkey:fk?await importFileKey(fk):null}}
+async function encrypt(data,k,salt,it=ITER){const iv=random(12);const plain=encoder.encode(JSON.stringify(fileRaw?{schema:2,fileKey:fileRaw,records:data}:{schema:1,records:data}));const enc=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,plain);return{format:FORMAT,version:1,kdf:'PBKDF2-SHA256',cipher:'AES-256-GCM',iterations:it,salt:b64(salt),iv:b64(iv),data:b64(new Uint8Array(enc))}}
+function write(v){if(!storageOK)throw Error('此瀏覽器不允許本機儲存。請勿使用無痕模式。');try{const current=localStorage.getItem(STORAGE);if(current!==storedRaw){pendingStorageChange=true;throw Error('偵測到其他視窗變更，請重新解鎖後操作。')}const raw=JSON.stringify(v);localStorage.setItem(STORAGE,raw);storedRaw=raw;corrupt=false}catch(e){if(pendingStorageChange)throw e;throw Error('無法儲存：可能瀏覽器空間不足或拒絕本機儲存。原資料未更新。')}envelope=v}
+function load(){storedRaw=null;corrupt=false;storageOK=true;try{const probe=STORAGE+'-test';localStorage.setItem(probe,'1');localStorage.removeItem(probe)}catch{storageOK=false}
+ try{storedRaw=localStorage.getItem(STORAGE)}catch{storageOK=false;return null}
+ if(storedRaw===null)return null;
+ try{return validateEnvelope(JSON.parse(storedRaw))}catch{corrupt=true;return null}}
+function getMeta(){try{const m=JSON.parse(localStorage.getItem(META));return m&&typeof m==='object'?m:{}}catch{return{}}}
+function setMeta(m){try{localStorage.setItem(META,JSON.stringify(m))}catch{}}
+function markBackup(at){setMeta({iv:envelope.iv,at,changes:0});renderBackup()}
+function renderBackup(){if(!key)return;const m=getMeta(),done=m.iv===envelope.iv,at=m.at?fullDate(m.at):'';$('backupText').textContent=$('phoneBackup').textContent=at?'上次備份：'+at:'尚未備份';$('backupBanner').hidden=done||!records.length;$('backupMsg').textContent=(at?'上次備份後'+(m.changes?'有 '+m.changes+' 次異動':'有異動')+'尚未備份（上次：'+at+'）。':'這個帳密庫尚未備份。')+'手機上的異動不會自動傳回電腦。'}
+function hideToast(){const t=$('toast');clearTimeout(toastTimer);try{t.hidePopover?.()}catch{}t.hidden=true}
+function flash(msg){const t=$('toast');hideToast();t.textContent=msg;t.hidden=false;try{t.showPopover?.()}catch{}toastTimer=setTimeout(hideToast,3500)}
+function setBusy(state){busy=state;for(const el of document.querySelectorAll('button'))el.disabled=state;if(!state&&pendingStorageChange){pendingStorageChange=false;if(key)lock();envelope=load();lockUI();flash('其他視窗已更新帳密庫，請重新解鎖')}}
+function lockUI(){const exists=!!envelope;$('lockForm').hidden=corrupt;$('corruptBox').hidden=!corrupt;$('restoreLocked').hidden=corrupt||!exists;$('firstRestore').hidden=exists||corrupt;$('app').classList.add('hidden');$('lockPage').classList.remove('hidden');$('lockTitle').textContent=corrupt?'帳密庫資料損毀':exists?'解鎖帳密庫':'建立帳密庫';$('lockDesc').textContent=corrupt?'原始資料仍保留在瀏覽器內，尚未被更動。':exists?'輸入主密碼以檢視及管理本機保存的帳密。':'設定主密碼後，即可在這台裝置登記及管理帳號密碼。';$('confirmMasterField').hidden=exists;$('confirmMaster').required=!exists;$('master').placeholder=exists?'輸入主密碼':'至少 12 字元';$('master').autocomplete=exists?'current-password':'new-password';$('unlockBtn').textContent=exists?'解鎖':'建立帳密庫';$('lockForm').reset();$('master').type='password';$('showMaster').textContent='顯示';$('lockErr').textContent=storageOK?'':exists?'瀏覽器目前無法寫入，仍可解鎖檢視，但無法儲存異動。':'本機儲存無法使用，請勿建立新帳密庫。'}
+function unlockUI(k,data,fk=null,fkey=null){key=k;records=data;fileRaw=fk;fileKey=fkey;if(fkey)cleanFiles(photoIds(data),36e5).catch(()=>{});lastActivity=Date.now();active='all';$('search').value='';$('companyFilter').value='';$('lockForm').reset();$('lockErr').textContent='';$('lockPage').classList.add('hidden');$('app').classList.remove('hidden');render()}
+function dropUrls(u){u.dead=true;u.list.forEach(x=>URL.revokeObjectURL(x));u.list=[]}
+function photoTile(p,urls,onRemove){const box=el('div',null,'photo'),open=el('button','讀取中…','open');open.type='button';open.title='放大檢視';open.onclick=()=>showPhoto(p);box.append(open);if(onRemove){const d=btn('移除',()=>{if(!busy)onRemove(box)},'del');d.setAttribute('aria-label','移除 '+p.name);box.append(d)}const cap=el('div',p.name,'cap');cap.title=p.name+'（'+mb(p.size)+'）';box.append(cap);
+ if(p.type===PDF){const m=el('div',null,'pdfmark');m.append(el('span','📄'),el('div','PDF'));open.title='檢視 PDF';open.replaceChildren(m)}else loadPhoto(p).then(b=>{if(urls.dead)return;const u=URL.createObjectURL(b);urls.list.push(u);const i=el('img');i.alt=p.name;i.src=u;open.replaceChildren(i)}).catch(e=>{if(!urls.dead)open.textContent=e.message||'附件無法讀取'});return box}
+function addEditPhoto(p){editPhotos.push(p);$('editPhotos').append(photoTile(p,editUrls,box=>{editPhotos=editPhotos.filter(x=>x!==p);box.remove()}))}
+function photoType(b){if(b[0]===0xFF&&b[1]===0xD8&&b[2]===0xFF)return'image/jpeg';if(b[0]===0x89&&b[1]===0x50&&b[2]===0x4E&&b[3]===0x47)return'image/png';const t=String.fromCharCode(...b.slice(0,12));if(t.startsWith('RIFF')&&t.endsWith('WEBP'))return'image/webp';if(String.fromCharCode(...b).includes('%PDF-'))return PDF;if(/^ftyp(hei|hev|mif|msf)/.test(t.slice(4)))return'heic';return''}
+async function addPhotos(files){if(busy||!key||!$('editDialog').open)return;const session=editUrls,errs=[];$('editErr').textContent='';for(const f of files){try{if(editPhotos.length>=PHOTO_COUNT)throw Error('每筆最多 '+PHOTO_COUNT+' 個');if(f.size>PHOTO_MAX)throw Error('超過 10 MB，請先縮小');const buf=await f.arrayBuffer(),type=photoType(new Uint8Array(buf,0,Math.min(1024,buf.byteLength)));if(type==='heic')throw Error('是 iPhone 的 HEIC 格式，請先轉成 JPG');if(!type)throw Error('不是 JPG、PNG、WebP 或 PDF');const blob=new Blob([buf],{type});if(type!==PDF)try{(await createImageBitmap(blob)).close()}catch{throw Error('圖片已損毀，無法開啟')}if(session.dead)return;addEditPhoto({id:b64(random(16)),name:(f.name||'附件').slice(0,200),type,size:buf.byteLength,created:new Date().toISOString(),blob})}catch(e){errs.push('「'+f.name+'」'+e.message)}}if(errs.length&&!session.dead)$('editErr').textContent=errs.join('；')}
+let pdfView=null,pdfTurn=0,pdfLib=null;
+function loadPdf(){return pdfLib??=new Promise((ok,no)=>{const x=el('script');x.src='pdfviewer.js';x.onload=ok;x.onerror=()=>{pdfLib=null;x.remove();no(Error('viewer'))};document.head.append(x)})}
+function clearPhoto(){shownPhoto=null;pdfTurn++;pdfView?.destroy();pdfView=null;$('photoPdf')?.remove();const i=$('photoImg');if(i.src)URL.revokeObjectURL(i.src);i.removeAttribute('src');i.classList.remove('full');$('photoTitle').textContent=''}
+async function showPhoto(p){try{const b=await loadPhoto(p);if(!key)return;clearPhoto();shownPhoto=p;$('photoTitle').textContent=p.name;const u=URL.createObjectURL(b),pdf=p.type===PDF;$('photoImg').hidden=pdf;$('photoHint').textContent=pdf?'':'點一下照片可放大至原尺寸';if(pdf){URL.revokeObjectURL(u);const f=el('div','讀取中…');f.id='photoPdf';$('photoBox').append(f);if(!$('photoDialog').open)$('photoDialog').showModal();const mine=++pdfTurn;try{await loadPdf();const buf=await b.arrayBuffer();if(mine!==pdfTurn||!f.isConnected)return;f.textContent='';const v=await PdfView(f,buf);if(mine!==pdfTurn||!f.isConnected){v.destroy();return}pdfView=v;$('photoHint').textContent='共 '+v.pages+' 頁，點一下可放大'}catch(e){if(mine===pdfTurn&&f.isConnected){f.replaceChildren(el('p',e?.name==='PasswordException'?'這份 PDF 有密碼保護，請按「儲存／分享」，改用「檔案」App 開啟。':'這份 PDF 無法在此顯示，請按「儲存／分享」，改用「檔案」App 開啟。','note'));$('photoHint').textContent=''}}return}else{$('photoImg').src=u;$('photoImg').alt=p.name}if(!$('photoDialog').open)$('photoDialog').showModal()}catch(e){flash(e.message)}}
+async function savePhotos(next,added,removed){if(added.length){const total=next.reduce((n,r)=>n+r.photos.reduce((m,p)=>m+p.size,0),0);if(total>PHOTO_TOTAL)throw Error('附件總容量上限為 150 MB，目前會達到 '+mb(total)+'，請先移除或縮小部分附件。');const old=[fileRaw,fileKey],ids=added.map(p=>p.id);try{if(!fileKey){const raw=b64(random(32));fileKey=await importFileKey(raw);fileRaw=raw}const entries=[];for(const p of added)entries.push([p.id,await sealPhoto(p.id,await p.blob.arrayBuffer(),fileKey)]);await putFiles(entries);await saveData(next)}catch(e){if(records!==next){[fileRaw,fileKey]=old;await delFiles(ids).catch(()=>{})}throw e}navigator.storage?.persist?.().catch(()=>{})}else await saveData(next);if(removed.length)delFiles(removed).catch(()=>{})}
+function clearView(){dropUrls(viewUrls);viewUrls={list:[],dead:false};$('viewPhotos').replaceChildren();$('vPhotoField').hidden=true;revealed=false;viewingId=null;for(const id of ['viewTitle','vCompany','vCategory','vUrl','vAccount','vMemo','vCreated','vUpdated'])$(id).textContent='';$('vPassword').textContent='••••••••';$('revealBtn').textContent='顯示'}
+function clearEdit(){dropUrls(editUrls);editUrls={list:[],dead:false};editPhotos=[];$('editPhotos').replaceChildren();$('editForm').reset();$('password').type='password';$('toggleEditPw').textContent='顯示';$('editErr').textContent='';editingId=null;cleanForm=''}
+function formState(){return JSON.stringify([...FIELDS.map(f=>$(f).value),$('favorite').checked,editPhotos.map(p=>p.id)])}
+function dirty(){return $('editDialog').open&&formState()!==cleanForm}
+function okToClose(id){return id!=='editDialog'||!dirty()||confirm('內容尚未儲存，確定放棄修改？')}
+async function seal(k,data){const iv=random(12);return{iv,data:await crypto.subtle.encrypt({name:'AES-GCM',iv},k,encoder.encode(data))}}
+async function restoreDraft(){if(!key||!draft)return;const d=draft,k=key;draft=null;try{const x=await d;const v=JSON.parse(decoder.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:x.iv},k,x.data)));if(key!==k)return;openEdit(find(v.id)?v.id:null);FIELDS.forEach((f,i)=>$(f).value=v.form[i]);$('favorite').checked=v.form[FIELDS.length];const have=new Set((find(v.id)?.photos||[]).map(p=>p.id));$('editPhotos').replaceChildren();editPhotos=[];for(const {b,...m} of v.photos){if(b)addEditPhoto({...m,blob:new Blob([unb64(b)],{type:m.type})});else if(have.has(m.id))addEditPhoto(m)}flash('已復原鎖定前未儲存的內容，請確認後儲存')}catch{flash('鎖定前未儲存的內容無法復原')}}
+function lock(msg){if(busy||!key)return;if(dirty()){const k=key,id=editingId,form=JSON.parse(formState()),ph=editPhotos;draft=(async()=>{const photos=[];for(const {blob,...m} of ph)photos.push(blob?{...m,b:b64(new Uint8Array(await blob.arrayBuffer()))}:m);return seal(k,JSON.stringify({id,form,photos}))})();draft.catch(()=>{})}idleWarned=false;$('importForm').reset();clearPhoto();key=null;fileRaw=null;fileKey=null;records=[];active='all';for(const d of document.querySelectorAll('dialog[open]'))d.close();clearEdit();clearView();$('settingsForm').reset();$('restoreForm').reset();$('tbody').replaceChildren();$('nav').replaceChildren();$('companies').replaceChildren();$('categories').replaceChildren();$('companyFilter').replaceChildren(new Option('全部公司／個人',''));$('search').value='';hideToast();lockUI();if(msg)flash(msg)}
+async function saveData(next){if(!key)throw Error('帳密庫已鎖定');if(next.length>MAX)throw Error('帳密庫最多 '+MAX+' 筆');const v=await encrypt(next,key,unb64(envelope.salt),envelope.iterations);const m=getMeta();write(v);setMeta({...m,changes:(m.changes||0)+1});records=next;render();lastActivity=Date.now()}
+function shortDate(s){let d=new Date(s);return Number.isNaN(d.getTime())?'—':d.toLocaleDateString('zh-TW',{year:'numeric',month:'2-digit',day:'2-digit'})}
+function fullDate(s){let d=new Date(s);return Number.isNaN(d.getTime())?'—':d.toLocaleString('zh-TW',{hour12:false})}
+const unique=f=>[...new Set(records.map(r=>r[f].trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'zh-Hant'));
+function options(select,values,initial){const old=select.value;select.replaceChildren(new Option(initial,''),...values.map(v=>new Option(v,v)));if(values.includes(old))select.value=old}
+function dataList(element,values){element.replaceChildren(...values.map(x=>{const c=document.createElement('option');c.value=x;return c}))}
+function addNav(label,value,count){const b=document.createElement('button');b.type='button';b.classList.toggle('active',active===value);const a=document.createElement('span'),c=document.createElement('span');a.textContent=label;c.className='cnt';c.textContent=count;b.append(a,c);b.onclick=()=>{active=value;render()};$('nav').append(b)}
+function render(){
+ if(!key)return;
+ const cats=unique('category'), companies=unique('company');if(active.startsWith('cat:')&&!cats.includes(active.slice(4)))active='all';
+ $('nav').replaceChildren();addNav('全部帳密','all',records.length);addNav('★ 常用收藏','fav',records.filter(r=>r.favorite).length);if(records.some(r=>r.photos.length))addNav('📎 有附件','photo',records.filter(r=>r.photos.length).length);else if(active==='photo')active='all';const label=document.createElement('div');label.className='catlabel';label.textContent='分類';$('nav').append(label);cats.forEach(c=>addNav(c,'cat:'+c,records.filter(r=>r.category===c).length));if(records.some(r=>!r.category.trim()))addNav('未分類','uncat',records.filter(r=>!r.category.trim()).length);
+ $('pageTitle').textContent=active==='all'?'全部帳密':active==='fav'?'常用收藏':active==='photo'?'有附件':active==='uncat'?'未分類':active.slice(4);$('totalCount').textContent=records.length;$('categoryCount').textContent=records.filter(r=>r.category.trim()).length;$('favCount').textContent=records.filter(r=>r.favorite).length;options($('companyFilter'),companies,'全部公司／個人');dataList($('companies'),companies);dataList($('categories'),[...new Set([...defaults,...cats])]);renderBackup();renderTable()
+}
+function el(tag,text,cls){const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n}
+function btn(t,fn,cls='icon'){const b=el('button',t,cls);b.type='button';b.onclick=fn;return b}
+function renderTable(){
+ if(!key)return;const q=$('search').value.trim().toLocaleLowerCase(), company=$('companyFilter').value, sort=$('sort').value;
+ let list=records.filter(r=>(active==='all'||active==='fav'&&r.favorite||active==='photo'&&r.photos.length||active==='uncat'&&!r.category.trim()||active==='cat:'+r.category)&&(!company||r.company===company)&&(!q||['title','company','category','account','url','memo'].some(f=>r[f].toLocaleLowerCase().includes(q))));
+ list.sort((a,b)=>sort==='title'?a.title.localeCompare(b.title,'zh-Hant'):b[sort==='created'?'created':'updated'].localeCompare(a[sort==='created'?'created':'updated']));
+ const frag=document.createDocumentFragment();
+ list.forEach(r=>{const tr=el('tr');let td=el('td');const star=btn(r.favorite?'★':'☆',()=>toggleFavorite(r.id),'star'+(r.favorite?' on':''));star.title=r.favorite?'取消收藏':'加入收藏';star.setAttribute('aria-label',star.title);td.append(star);tr.append(td);
+ td=el('td');td.append(el('div',r.title,'service'));if(r.photos.length)td.append(el('div','📎 '+r.photos.length+' 個附件','meta'));if(r.url){let display=r.url;try{display=new URL(r.url).hostname||r.url}catch{}td.append(el('div',display.slice(0,100),'meta'))}tr.append(td);tr.append(el('td',r.company||'—',r.company?'':'nil'));td=el('td');td.append(el('span',r.category||'未分類','tag'));tr.append(td);td=el('td',null,r.account?'':'nil');td.append(el('div',r.account||'—'));tr.append(td);
+ td=el('td');td.append(el('span',r.password?'••••••••':'—','pw'));tr.append(td);tr.append(el('td',shortDate(r.updated),'muted'));td=el('td');const act=el('div',null,'actions');act.append(btn('檢視',()=>openView(r.id)));if(r.account)act.append(btn('複製帳號',()=>copyField(r.id,'account'),'icon phone'));if(r.password)act.append(btn('複製密碼',()=>copyField(r.id,'password')));act.append(btn('編輯',()=>openEdit(r.id)));td.append(act);tr.append(td);frag.append(tr)});
+ $('tbody').replaceChildren(frag);$('tableWrap').hidden=!list.length;$('empty').hidden=!!list.length;$('emptyTitle').textContent=records.length?'沒有符合條件的帳密':'尚未登記帳密';$('emptyDesc').textContent=records.length?'請調整搜尋或篩選條件。':'新增第一筆帳密，即可開始管理。';$('emptyNew').hidden=!!records.length;$('countText').textContent='顯示 '+list.length+' / '+records.length+' 筆';
+}
+async function toggleFavorite(id){if(busy||!key)return;setBusy(true);try{await saveData(records.map(r=>r.id===id?{...r,favorite:!r.favorite}:r));flash('已更新收藏')}catch(e){flash(e.message)}finally{setBusy(false)}}
+function find(id){return records.find(r=>r.id===id)}
+function openEdit(id=null){if(!key||busy)return;clearEdit();const r=id?find(id):null;editingId=r?.id||null;$('editTitle').textContent=r?'編輯帳密':'新增帳密';$('deleteBtn').hidden=!r;if(r){for(const f of ['title','company','category','url','account','password','memo'])$(f).value=r[f];$('favorite').checked=r.favorite;r.photos.forEach(addEditPhoto)}else if(active.startsWith('cat:'))$('category').value=active.slice(4);cleanForm=formState();$('editDialog').showModal();$('title').focus()}
+function displayVal(id,value){$(id).textContent=value||'—';$(id).classList.toggle('placeholder',!value)}
+function openView(id){const r=find(id);if(!r||!key)return;clearView();viewingId=id;$('viewTitle').textContent=r.title;for(const [id,f] of [['vCompany','company'],['vCategory','category'],['vUrl','url'],['vAccount','account'],['vMemo','memo']])displayVal(id,r[f]);displayVal('vCreated',fullDate(r.created));displayVal('vUpdated',fullDate(r.updated));$('vPassword').textContent=r.password?'••••••••':'—';$('vPhotoField').hidden=!r.photos.length;const docOnly=r.photos.length&&!r.url&&!r.account&&!r.password;for(const n of document.querySelectorAll('.vlogin'))n.hidden=docOnly;$('viewPhotos').replaceChildren(...r.photos.map(p=>photoTile(p,viewUrls)));$('viewDialog').showModal()}
+async function copyText(text,secret=false){if(!text){flash('此欄位沒有資料');return}cancelClip();try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text)}else{const t=el('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';(document.querySelector('dialog[open]')||document.body).append(t);t.select();const ok=document.execCommand('copy');t.value='';t.remove();if(!ok)throw Error()}cancelClip();if(secret)clipTimer=setTimeout(()=>{clipDue=true;clearClip()},CLIP_MS);flash(secret?'已複製密碼；用完回到這裡點一下，即可清除剪貼簿':'已複製至剪貼簿')}catch{flash('無法使用剪貼簿，請檢視欄位後手動複製')}}
+function cancelClip(){clearTimeout(clipTimer);clipTimer=null;clipDue=false}
+async function clearClip(){if(!clipDue||!document.hasFocus())return;try{await navigator.clipboard.writeText('');cancelClip();flash('已清除剪貼簿中的密碼')}catch{}}
+function copyField(id,f){const r=find(id);if(r&&key)copyText(r[f],f==='password')}
+function generate(){const chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*+-=?';let result='';const groups=['ABCDEFGHJKLMNPQRSTUVWXYZ','abcdefghijkmnopqrstuvwxyz','23456789','!@#$%&*+-=?'];function randInt(n){const limit=256-256%n;let x;do{x=random(1)[0]}while(x>=limit);return x%n}const arr=groups.map(g=>g[randInt(g.length)]);while(arr.length<20)arr.push(chars[randInt(chars.length)]);for(let i=arr.length-1;i>0;i--){const j=randInt(i+1);[arr[i],arr[j]]=[arr[j],arr[i]]}return arr.join('')}
+async function remove(id){const r=find(id);if(!key||busy||!r||!confirm('確定刪除「'+r.title+'」？'+(r.photos.length?'其中 '+r.photos.length+' 個附件也會一併刪除。':'')+'此操作無法復原。'))return;setBusy(true);try{await savePhotos(records.filter(x=>x.id!==id),[],r.photos.map(p=>p.id));$('editDialog').close();$('viewDialog').close();flash('已刪除帳密')}catch(e){flash(e.message)}finally{setBusy(false)}}
+function showRestore(){$('restoreForm').reset();$('restoreErr').textContent='';$('restoreDialog').showModal()}
+const TOUCH=navigator.maxTouchPoints>0&&matchMedia('(pointer:coarse)').matches;
+async function deliver(name,text,type){const file=new File([].concat(text),name,{type});let ok=false;try{ok=TOUCH&&!!navigator.canShare?.({files:[file]})}catch{}if(!ok){download(name,file,type);return true}
+ try{await navigator.share({files:[file]});return true}catch(e){if(e.name==='AbortError')return false}
+ return new Promise(done=>{const d=$('shareDialog');$('shareName').textContent=name;$('shareGo').onclick=async()=>{try{await navigator.share({files:[file]});d.returnValue='ok';d.close()}catch(e){if(e.name!=='AbortError')flash('無法開啟分享功能，請再試一次')}};d.returnValue='';d.addEventListener('close',()=>{$('shareGo').onclick=null;done(d.returnValue==='ok')},{once:true});d.showModal()})}
+function download(name,text,type){const obj=URL.createObjectURL(new Blob([].concat(text),{type}));const a=el('a');a.href=obj;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(obj),60000)}
+function stamp(){const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'_'+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds())}
+async function downloadBackup(){if(!envelope||busy||!key)return;setBusy(true);try{const ids=photoIds(records);let missing=0;const parts=[JSON.stringify(envelope).slice(0,-1)];if(ids.length){parts.push(',"files":{');let n=0;for(const id of ids){const e=await getFile(id);if(!e){missing++;continue}parts.push((n++?',':'')+JSON.stringify(id)+':'+JSON.stringify({iv:b64(e.iv),data:b64(new Uint8Array(e.data))}))}parts.push('}')}parts.push('}');setBusy(false);if(!await deliver('帳密庫_加密備份_'+stamp()+'.json',parts,'application/json')){flash('尚未完成備份');return}if(!key)return;if(missing){alert('備份已產生，但有 '+missing+' 個附件在這台裝置上找不到，沒有包含在內。請保留先前的備份檔。');return}markBackup(new Date().toISOString());flash('已產生加密備份'+(ids.length?'（含 '+ids.length+' 個附件）':'')+'，請確認檔案已存好')}catch(e){flash('備份失敗：'+e.message)}finally{setBusy(false)}}
+const CSV_HEAD={title:['系統／網站名稱','系統/網站名稱','系統名稱','網站名稱','名稱','title','name'],company:['公司／個人','公司/個人','公司','company'],category:['分類','類別','category'],url:['網站網址','網址','url','website'],account:['登入帳號','帳號','account','username','user'],password:['登入密碼','密碼','password'],memo:['備註','說明','memo','note','notes']};
+const LIMITS={title:200,company:100,category:100,url:2000,account:500,password:4000,memo:10000};
+function parseCSV(t){t=t.replace(/^\uFEFF/,'');const first=t.split(/\r?\n/,1)[0],sep=!first.includes(',')&&first.includes('\t')?'\t':!first.includes(',')&&first.includes(';')?';':',';const rows=[];let row=[],c='',q=false,line=1,start=1;const end=()=>{row.push(c);c='';if(row.some(x=>x.trim()))rows.push({line:start,cells:row});row=[]};
+ for(let i=0;i<t.length;i++){const ch=t[i];if(ch==='\n')line++;if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}else if(ch==='"'&&c==='')q=true;else if(ch===sep){row.push(c);c=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n'){i++;line++}end();start=line}else c+=ch}
+ if(q)throw Error('CSV 格式錯誤：第 '+start+' 列的引號沒有結尾');end();return rows}
+function decodeCSV(buf){const b=new Uint8Array(buf);if(b[0]===0x50&&b[1]===0x4B||b[0]===0xD0&&b[1]===0xCF)throw Error('這是 Excel 活頁簿，請先在 Excel 另存為 CSV 檔再匯入。');if(b[0]===0xFF&&b[1]===0xFE)return new TextDecoder('utf-16le').decode(b);try{return new TextDecoder('utf-8',{fatal:true}).decode(b)}catch{}try{return new TextDecoder('big5',{fatal:true}).decode(b)}catch{throw Error('無法辨識檔案編碼，請在 Excel 另存為「CSV UTF-8」。')}}
+function csvRecords(text){const rows=parseCSV(text);if(rows.length<2)throw Error('檔案內沒有可匯入的資料');const norm=x=>x.replace(/[\s\/／∕╱⁄]/g,'').toLowerCase(),head=rows[0].cells.map(norm),col={};for(const f of FIELDS)col[f]=head.findIndex(h=>CSV_HEAD[f].some(n=>norm(n)===h));if(col.title<0&&col.url<0||col.account<0&&col.password<0)throw Error('第一列找不到欄位名稱，請依範本填寫。');
+ const errs=[],out=[],now=new Date().toISOString(),same=r=>JSON.stringify(FIELDS.map(f=>r[f])),seen=new Set(records.map(same));let dup=0;
+ for(const {line,cells} of rows.slice(1)){const r={id:b64(random(16))};for(const f of FIELDS){const v=col[f]<0?'':(cells[col[f]]??'');r[f]=f==='password'||f==='memo'?v:v.trim()}if(!r.title&&r.url){try{r.title=new URL(r.url).hostname}catch{r.title=r.url.slice(0,200)}}
+  if(cells.length>head.length&&cells.slice(head.length).some(x=>x.trim())){errs.push('第 '+line+' 列：欄位數過多，含逗號的內容請用雙引號包住');continue}
+  if(!r.title){errs.push('第 '+line+' 列：缺少名稱');continue}const long=FIELDS.find(f=>r[f].length>LIMITS[f]);if(long){errs.push('第 '+line+' 列：「'+CSV_HEAD[long][0]+'」內容過長');continue}
+  const k=same(r);if(seen.has(k)){dup++;continue}seen.add(k);out.push({...r,favorite:false,photos:[],created:now,updated:now})}
+ if(errs.length)throw Error('尚未匯入任何資料，請修正後重試：\n'+errs.slice(0,8).join('\n')+(errs.length>8?'\n…另有 '+(errs.length-8)+' 列有問題':''));return{out,dup}}
+$('importForm').addEventListener('submit',async e=>{e.preventDefault();if(busy||!key)return;const f=$('importFile').files[0];if(!f)return;$('importErr').textContent='';setBusy(true);try{if(f.size>10*1024*1024)throw Error('CSV 檔超過 10 MB');const {out,dup}=csvRecords(decodeCSV(await f.arrayBuffer()));if(!out.length)throw Error('沒有新資料，'+dup+' 筆都已存在。');if(!confirm('將新增 '+out.length+' 筆'+(dup?'，略過 '+dup+' 筆重複資料':'')+'。確定匯入？'))return;await saveData([...records,...out]);$('importDialog').close();flash('已匯入 '+out.length+' 筆，請刪除未加密的 CSV 檔')}catch(e){$('importErr').textContent=e.message}finally{setBusy(false)}});
+$('templateBtn').onclick=()=>deliver('帳密匯入範本.csv','\uFEFF系統／網站名稱,公司／個人,分類,網站網址,登入帳號,登入密碼,備註\r\n','text/csv');
+$('importBtn').onclick=()=>{$('importForm').reset();$('importErr').textContent='';$('importDialog').showModal()};
+$('importDialog').addEventListener('close',()=>{$('importForm').reset();$('importErr').textContent=''});
+$('backupNow').onclick=downloadBackup;
+$('photoAdd').onclick=()=>$('photoFile').click();$('photoFile').onchange=async()=>{const fs=[...$('photoFile').files];$('photoFile').value='';await addPhotos(fs)};
+$('photoImg').onclick=()=>$('photoImg').classList.toggle('full');$('photoDialog').addEventListener('close',clearPhoto);
+$('photoSave').onclick=async()=>{const p=shownPhoto;if(!p)return;try{const b=await loadPhoto(p);if(!await deliver(p.name,b,p.type))return;flash('已另存附件，這份檔案沒有加密，用完請刪除')}catch(e){flash(e.message)}};
+$('editDialog').addEventListener('paste',e=>{const fs=[...(e.clipboardData?.files||[])];if(fs.length){e.preventDefault();addPhotos(fs)}});
+for(const t of ['dragover','drop'])document.addEventListener(t,e=>{if(e.dataTransfer?.types.includes('Files'))e.preventDefault()});
+$('editDialog').addEventListener('dragover',()=>$('photoDrop').classList.add('over'));$('editDialog').addEventListener('dragleave',()=>$('photoDrop').classList.remove('over'));
+$('editDialog').addEventListener('drop',e=>{$('photoDrop').classList.remove('over');const fs=[...(e.dataTransfer?.files||[])];if(fs.length)addPhotos(fs)});$('corruptRestore').onclick=showRestore;
+$('corruptSave').onclick=()=>deliver('帳密庫_損毀資料_'+stamp()+'.txt',storedRaw||'','text/plain');
+$('corruptReset').onclick=()=>{if(!confirm('捨棄後，原有帳密將無法復原。確定要重新建立空白帳密庫？'))return;try{localStorage.removeItem(STORAGE);localStorage.removeItem(META)}catch{}cleanFiles([],0).catch(()=>{});envelope=load();lockUI()};
+$('lockForm').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;$('lockErr').textContent='';let p=$('master').value;if(corrupt)return;if(!envelope&&(p.length<12||p!==$('confirmMaster').value)){$('lockErr').textContent=p.length<12?'主密碼至少需 12 個字元。':'兩次輸入的主密碼不一致。';return}if(!crypto.subtle){$('lockErr').textContent='瀏覽器不支援所需加密功能。請更新 iOS，並用 https 網址開啟。';return}setBusy(true);try{if(envelope){const result=await decrypt(envelope,p);unlockUI(result.k,result.data,result.fk,result.fkey)}else{const salt=random(16),k=await derive(p,salt),v=await encrypt([],k,salt);write(v);unlockUI(k,[]);flash('帳密庫已建立')}}catch(e){$('lockErr').textContent=e.message}finally{p='';setBusy(false);restoreDraft()}});
+$('editForm').addEventListener('submit',async e=>{e.preventDefault();if(busy||!key)return;const title=$('title').value.trim();if(!title){$('editErr').textContent='請輸入系統／網站名稱';return}const prior=editingId?find(editingId):null, now=new Date().toISOString();const r={id:prior?.id||b64(random(16)),title,company:$('company').value.trim(),category:$('category').value.trim(),url:$('url').value.trim(),account:$('account').value.trim(),password:$('password').value,memo:$('memo').value,favorite:$('favorite').checked,photos:validPhotos(editPhotos),created:prior?.created||now,updated:now};const next=prior?records.map(x=>x.id===r.id?r:x):[...records,r];const kept=new Set(r.photos.map(p=>p.id)),added=editPhotos.filter(p=>p.blob),removed=(prior?.photos||[]).map(p=>p.id).filter(id=>!kept.has(id));setBusy(true);try{await savePhotos(next,added,removed);$('editDialog').close();flash('帳密已加密儲存')}catch(e){$('editErr').textContent=e.message}finally{setBusy(false)}});
+$('restoreForm').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;let pass=$('restorePass').value;const f=$('restoreFile').files[0];if(!f)return;$('restoreErr').textContent='';setBusy(true);try{if(f.size>300*1024*1024)throw Error('備份檔超過 300 MB');const full=validateEnvelope(JSON.parse(await f.text())),v=envelopeOnly(full);const result=await decrypt(v,pass),ids=photoIds(result.data),entries=[];let missing=0;for(const id of ids){const x=full.files&&Object.hasOwn(full.files,id)?full.files[id]:null;if(!x){missing++;continue}const e={iv:unb64(x.iv),data:unb64(x.data).buffer};try{await openSealed(id,e,result.fkey)}catch{throw Error('備份檔內有附件已損毀，未進行還原。')}entries.push([id,e])}const mt=envelope?getMeta():{},risk=envelope&&mt.iv!==envelope.iv?'\n\n注意：這台裝置有尚未備份的異動，覆蓋後會消失。':'';const info='共 '+result.data.length+' 筆'+(ids.length?'、'+entries.length+' 個附件':'')+(missing?'（另有 '+missing+' 個附件不在備份內）':'');if((envelope||corrupt)&&!confirm('備份已通過密碼驗證，'+info+'。確定覆蓋目前'+(corrupt?'損毀的資料':'帳密庫')+'？'+risk))return;if(entries.length)await putFiles(entries);write(v);cleanFiles(ids,0).catch(()=>{});setMeta({iv:v.iv,at:new Date(f.lastModified).toISOString(),changes:0});$('restoreDialog').close();unlockUI(result.k,result.data,result.fk,result.fkey);flash('已還原，'+info)}catch(e){$('restoreErr').textContent=e.message}finally{pass='';setBusy(false);restoreDraft()}});
+$('settingsForm').addEventListener('submit',async e=>{e.preventDefault();if(busy||!key)return;const old=$('oldPass').value,p=$('newPass').value;if(p.length<12||p!==$('newPass2').value){$('settingsErr').textContent=p.length<12?'新主密碼至少需 12 個字元。':'兩次新密碼不一致。';return}setBusy(true);try{await decrypt(envelope,old);const salt=random(16),k=await derive(p,salt),v=await encrypt(records,k,salt);const m=getMeta();write(v);setMeta({...m,changes:(m.changes||0)+1});key=k;renderBackup();$('settingsDialog').close();flash('主密碼已更新，請重新匯出備份')}catch(e){$('settingsErr').textContent=e.message}finally{setBusy(false)}});
+$('showMaster').onclick=()=>{let p=$('master');p.type=p.type==='password'?'text':'password';$('showMaster').textContent=p.type==='password'?'顯示':'隱藏'};
+$('toggleEditPw').onclick=()=>{let p=$('password');p.type=p.type==='password'?'text':'password';$('toggleEditPw').textContent=p.type==='password'?'顯示':'隱藏'};
+$('generateBtn').onclick=()=>{if($('password').value&&!confirm('是否以新產生的密碼取代目前欄位內容？'))return;$('password').value=generate();$('password').type='text';$('toggleEditPw').textContent='隱藏'};
+$('revealBtn').onclick=()=>{const r=find(viewingId);if(!r)return;revealed=!revealed;$('vPassword').textContent=revealed?(r.password||'—'):(r.password?'••••••••':'—');$('revealBtn').textContent=revealed?'隱藏':'顯示'};
+$('copyPwBtn').onclick=()=>copyField(viewingId,'password');$('copyAccountBtn').onclick=()=>copyField(viewingId,'account');$('copyUrlBtn').onclick=()=>copyField(viewingId,'url');
+$('openUrlBtn').onclick=()=>{const r=find(viewingId);if(!r?.url){flash('未登記網址');return}try{const u=new URL(r.url);if(!['https:','http:'].includes(u.protocol))throw Error();window.open(u.href,'_blank','noopener,noreferrer')}catch{flash('網址格式不正確，請輸入 http:// 或 https:// 網址')}};
+$('editViewBtn').onclick=()=>{const id=viewingId;$('viewDialog').close();openEdit(id)};$('deleteViewBtn').onclick=()=>remove(viewingId);$('deleteBtn').onclick=()=>remove(editingId);
+$('newBtn').onclick=$('emptyNew').onclick=()=>openEdit();$('lockBtn').onclick=()=>lock('帳密庫已鎖定');$('backupBtn').onclick=downloadBackup;$('restoreBtn').onclick=$('restoreLocked').onclick=showRestore;$('settingsBtn').onclick=()=>{$('settingsForm').reset();$('settingsErr').textContent='';$('settingsDialog').showModal()};
+for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>{if(!busy&&okToClose(b.dataset.close))$(b.dataset.close).close()};
+$('editDialog').addEventListener('close',clearEdit);$('viewDialog').addEventListener('close',clearView);$('restoreDialog').addEventListener('close',()=>{$('restoreForm').reset();$('restoreErr').textContent=''});$('settingsDialog').addEventListener('close',()=>{$('settingsForm').reset();$('settingsErr').textContent=''});
+for(const d of document.querySelectorAll('dialog'))d.addEventListener('cancel',e=>{if(e.target===d&&(busy||!okToClose(d.id)))e.preventDefault()});
+$('search').oninput=renderTable;$('companyFilter').onchange=renderTable;$('sort').onchange=renderTable;
+for(const event of ['pointerdown','keydown','touchstart'])document.addEventListener(event,()=>{if(!key||Date.now()-lastActivity>=TIMEOUT)return;lastActivity=Date.now();if(idleWarned){idleWarned=false;hideToast()}},{passive:true});
+function checkIdle(){if(!key||busy)return;const left=TIMEOUT-(Date.now()-lastActivity);if(left<=0)lock(dirty()?'已自動鎖定；未儲存的內容會在解鎖後復原，請勿關閉 App':'閒置逾 5 分鐘，已自動鎖定');else if(left<=WARN){idleWarned=true;flash(Math.ceil(left/1000)+' 秒後自動鎖定，點一下畫面或按任意鍵可繼續使用')}}
+setInterval(checkIdle,1000);document.addEventListener('visibilitychange',checkIdle);
+window.addEventListener('focus',()=>setTimeout(clearClip,150));document.addEventListener('click',()=>clearClip());document.addEventListener('copy',()=>{if(clipTimer)cancelClip()});
+window.addEventListener('beforeunload',e=>{if(dirty()||draft)e.preventDefault()});
+window.addEventListener('storage',e=>{if(e.key===META)renderBackup();if(e.key===STORAGE||e.key===null){pendingStorageChange=true;if(!busy)setBusy(false)}});
+$('firstRestoreBtn').onclick=showRestore;
+$('moreBtn').onclick=e=>{e.stopPropagation();const o=$('moreItems').classList.toggle('open');$('moreBtn').setAttribute('aria-expanded',o)};
+document.addEventListener('click',()=>{$('moreItems').classList.remove('open');$('moreBtn').setAttribute('aria-expanded','false')});
+for(const id of ['master','confirmMaster','account','url','password','restorePass','oldPass','newPass','newPass2','search']){const n=$(id);n.setAttribute('autocapitalize','none');n.setAttribute('autocorrect','off');n.spellcheck=false}
+document.addEventListener('visibilitychange',()=>{const c=$('cover');try{if(document.hidden&&key)c.showPopover?.();else if(!document.hidden)c.hidePopover?.()}catch{}});
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+if(IOS&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches){$('installCard').hidden=false;$('mainCard').hidden=true}
+if('serviceWorker' in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').then(reg=>{const tell=()=>{if(reg.waiting&&navigator.serviceWorker.controller)flash('有新版本；完全關閉 App 再開啟即可更新')};tell();reg.addEventListener('updatefound',()=>reg.installing?.addEventListener('statechange',tell))}).catch(()=>{});
+envelope=load();lockUI();if(!globalThis.crypto?.subtle){$('lockErr').textContent='瀏覽器不支援必要加密功能，請更新 iOS，並用 https 網址開啟。';$('unlockBtn').disabled=true}
+</script>
+</body>
+</html>

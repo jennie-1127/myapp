@@ -1,0 +1,17 @@
+{
+ "name": "帳密管理",
+ "short_name": "帳密管理",
+ "lang": "zh-Hant",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f1f4f8",
+ "theme_color": "#17283f",
+ "icons": [
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
